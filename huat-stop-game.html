@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>HUAT STOP Game</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background:#fff7e6;
+}
+
+h1{
+    color:#ff7a00;
+}
+
+#gameArea{
+    width:600px;
+    height:120px;
+    margin:40px auto;
+    border:3px solid #333;
+    position:relative;
+    background:white;
+}
+
+#huatZone{
+    position:absolute;
+    left:250px;
+    width:100px;
+    height:100%;
+    background:#ffb347;
+    opacity:0.5;
+}
+
+#orange{
+    position:absolute;
+    font-size:50px;
+    top:25px;
+    left:0;
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    margin:10px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🍊 PRESS STOP GAME</h1>
+<p>Press STOP when the orange is inside the HUAT zone!</p>
+
+<div id="gameArea">
+    <div id="huatZone"></div>
+    <div id="orange">🍊</div>
+</div>
+
+<button onclick="startGame()">START</button>
+<button onclick="stopGame()">STOP</button>
+
+<h2 id="result"></h2>
+
+<script>
+
+let orange = document.getElementById("orange");
+let gameArea = document.getElementById("gameArea");
+let huatZone = document.getElementById("huatZone");
+let result = document.getElementById("result");
+
+let pos = 0;
+let speed = 3;
+let moving;
+
+function startGame(){
+
+    result.innerHTML = "";
+    pos = 0;
+
+    moving = setInterval(function(){
+
+        pos += speed;
+
+        if(pos > gameArea.offsetWidth - 50){
+            pos = 0;
+        }
+
+        orange.style.left = pos + "px";
+
+    },20);
+}
+
+function stopGame(){
+
+    clearInterval(moving);
+
+    let orangeLeft = orange.offsetLeft;
+    let zoneLeft = huatZone.offsetLeft;
+    let zoneRight = zoneLeft + huatZone.offsetWidth;
+
+    if(orangeLeft > zoneLeft && orangeLeft < zoneRight){
+        result.innerHTML = "🎉 HUAT! YOU WIN!";
+        result.style.color = "green";
+    }else{
+        result.innerHTML = "😢 Missed! Try again.";
+        result.style.color = "red";
+    }
+
+}
+
+</script>
+
+</body>
+</html>
