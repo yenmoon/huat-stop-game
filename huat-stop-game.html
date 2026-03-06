@@ -5,29 +5,36 @@
 <title>HUAT STOP Game</title>
 
 <style>
+
 body{
-    font-family: Arial, sans-serif;
+    font-family:Arial;
     text-align:center;
-    background:#fff7e6;
+    background:#fff6e5;
 }
 
 h1{
     color:#ff7a00;
 }
 
+#scoreboard{
+    font-size:20px;
+    margin-top:10px;
+}
+
 #gameArea{
     width:600px;
     height:120px;
-    margin:40px auto;
-    border:3px solid #333;
+    margin:30px auto;
+    border:4px solid #333;
     position:relative;
     background:white;
+    border-radius:10px;
 }
 
 #huatZone{
     position:absolute;
-    left:250px;
-    width:100px;
+    left:260px;
+    width:80px;
     height:100%;
     background:#ffb347;
     opacity:0.5;
@@ -45,24 +52,53 @@ button{
     font-size:18px;
     margin:10px;
     cursor:pointer;
+    border:none;
+    border-radius:6px;
 }
+
+.start{
+    background:#4CAF50;
+    color:white;
+}
+
+.stop{
+    background:#e53935;
+    color:white;
+}
+
+.reset{
+    background:#555;
+    color:white;
+}
+
+#result{
+    font-size:22px;
+    margin-top:10px;
+}
+
 </style>
 </head>
 
 <body>
 
-<h1>🍊 PRESS STOP GAME</h1>
-<p>Press STOP when the orange is inside the HUAT zone!</p>
+<h1>🍊 HUAT STOP GAME 🍊</h1>
 
-<div id="gameArea">
-    <div id="huatZone"></div>
-    <div id="orange">🍊</div>
+<div id="scoreboard">
+Wins: <span id="wins">0</span> | Attempts: <span id="attempts">0</span>
 </div>
 
-<button onclick="startGame()">START</button>
-<button onclick="stopGame()">STOP</button>
+<p>Press STOP when the orange enters the HUAT zone!</p>
 
-<h2 id="result"></h2>
+<div id="gameArea">
+<div id="huatZone"></div>
+<div id="orange">🍊</div>
+</div>
+
+<button class="start" onclick="startGame()">START</button>
+<button class="stop" onclick="stopGame()">STOP</button>
+<button class="reset" onclick="resetScore()">RESET</button>
+
+<div id="result"></div>
 
 <script>
 
@@ -71,43 +107,70 @@ let gameArea = document.getElementById("gameArea");
 let huatZone = document.getElementById("huatZone");
 let result = document.getElementById("result");
 
+let wins = 0;
+let attempts = 0;
+
 let pos = 0;
-let speed = 3;
+let speed = 8;   // faster movement
 let moving;
 
 function startGame(){
 
     result.innerHTML = "";
-    pos = 0;
+
+    pos = Math.random() * (gameArea.offsetWidth - 60);
 
     moving = setInterval(function(){
 
         pos += speed;
 
-        if(pos > gameArea.offsetWidth - 50){
+        if(pos > gameArea.offsetWidth - 60){
             pos = 0;
         }
 
         orange.style.left = pos + "px";
 
     },20);
+
 }
 
 function stopGame(){
 
     clearInterval(moving);
 
+    attempts++;
+    document.getElementById("attempts").innerHTML = attempts;
+
     let orangeLeft = orange.offsetLeft;
     let zoneLeft = huatZone.offsetLeft;
     let zoneRight = zoneLeft + huatZone.offsetWidth;
 
     if(orangeLeft > zoneLeft && orangeLeft < zoneRight){
+
+        wins++;
+        document.getElementById("wins").innerHTML = wins;
+
         result.innerHTML = "🎉 HUAT! YOU WIN!";
         result.style.color = "green";
+
     }else{
+
         result.innerHTML = "😢 Missed! Try again.";
         result.style.color = "red";
+
     }
+
+}
+
+function resetScore(){
+
+    wins = 0;
+    attempts = 0;
+
+    document.getElementById("wins").innerHTML = 0;
+    document.getElementById("attempts").innerHTML = 0;
+
+    result.innerHTML = "";
 
 }
 
